@@ -43,4 +43,4 @@ docker compose up -d
 
 The included [compose.yaml](compose.yaml) publishes Nginx on host port 8080. Point your reverse proxy at port 8080, or adapt the port/Traefik labels as needed.
 
-The original 625 × 350 `4041.jpg` stays at the repository root. A separate Docker build stage uses ImageMagick with Lanczos resampling and mild sharpening to generate a 7680 × 4301 JPEG (8K width, original aspect ratio). The build verifies the output dimensions and copies only the generated JPEG into the final Nginx image. This is conventional interpolation, not AI super-resolution or native 8K detail.
+The original 625 × 350 `4041.jpg` is retained. The committed `4041-8k.jpg` is a 7680 × 4301 AI-upscaled version produced once with Real-ESRGAN (two 4× passes and a final resize to 8K width). Docker copies the static asset directly; no model, resampling, or extra build stage is needed.
