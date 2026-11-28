@@ -34,3 +34,17 @@ docker compose up -d
 The included [compose.yaml](compose.yaml) publishes Nginx on host port 8080. Point your reverse proxy at port 8080, or adapt the port/Traefik labels as needed.
 
 The original `4041.jpg` stays at the repository root and is bundled into the image as-is.
+
+## QR code generator
+
+Open `/tools/qr/` (e.g. http://localhost:8080/tools/qr/). Generate static QR codes for text, URLs or Wi-Fi networks, then download them as PNG or SVG.
+
+Everything runs locally in the browser: no API, CDN, analytics, cookies, or browser storage. The page's Content Security Policy blocks network connections and form submissions. Nginx access logging is disabled for the tool; an external reverse proxy may still log page requests. QR images for Wi-Fi networks contain the credentials themselves, so share them only with intended recipients.
+
+The QR encoder is vendored from [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator/blob/master/js/dist/qrcode.js) (upstream blob `df13f829bf41f36b82f0ed85751ed3b4c39cfeb8`, MIT license included). No runtime package installation or build step is needed.
+
+Run the dependency-free core tests with Node.js:
+
+```sh
+node --test tests/qr.test.cjs
+```

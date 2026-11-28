@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Create text, link and Wi-Fi QR codes locally in your browser. No tracking.">
+  <title>QR Code Generator | malaber.de</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/qrcode.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">MALABER / TOOLS</p>
+      <h1>QR code generator</h1>
+      <p class="intro">Create a QR code for a link, text or Wi-Fi network.</p>
+    </header>
+    <div class="workspace">
+      <section class="panel controls" aria-label="QR code settings">
+        <fieldset class="modes">
+          <legend>QR code type</legend>
+          <label><input type="radio" name="mode" value="text" checked><span>Text / URL</span></label>
+          <label><input type="radio" name="mode" value="wifi"><span>Wi-Fi</span></label>
+        </fieldset>
+        <div id="text-fields">
+          <label for="content">Text or URL</label>
+          <textarea id="content" rows="5" placeholder="https://example.com" autocomplete="off" spellcheck="false"></textarea>
+        </div>
+        <div id="wifi-fields" hidden>
+          <label for="ssid">Network name (SSID)</label>
+          <input id="ssid" type="text" autocomplete="off" spellcheck="false" placeholder="My Wi-Fi">
+          <label for="security">Security</label>
+          <select id="security">
+            <option value="WPA">WPA / WPA2 / WPA3 (compatible mode)</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">None (open network)</option>
+          </select>
+          <div id="password-field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="off" spellcheck="false">
+            <label class="check"><input id="show-password" type="checkbox"> Show password</label>
+          </div>
+          <label class="check"><input id="hidden-network" type="checkbox"> Hidden network</label>
+          <p class="hint">Anyone who scans the Wi-Fi QR code can read the network credentials.</p>
+        </div>
+        <button id="clear" class="secondary" type="button">Clear</button>
+        <p id="status" class="hint" role="status" aria-live="polite"></p>
+        <noscript><p>Enable JavaScript to generate QR codes locally.</p></noscript>
+      </section>
+      <section class="panel preview" aria-label="QR code preview">
+        <div class="image-area">
+          <p id="placeholder">Your QR code will appear here.</p>
+          <canvas id="qr" role="img" aria-label="Generated QR code" hidden></canvas>
+        </div>
+        <div class="downloads">
+          <button id="png" type="button" disabled>Download PNG</button>
+          <button id="svg" class="secondary" type="button" disabled>Download SVG</button>
+        </div>
+      </section>
+    </div>
+    <footer>100% browser-side. No tracking, no uploads, no cookies. Your data stays on this device.</footer>
+  </main>
+</body>
+</html>
