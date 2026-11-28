@@ -1,8 +1,8 @@
 # malaber.de — 404
 
-Minimal static full-screen page served by Nginx. The site displays an upscaled version of [4041.jpg](4041.jpg), with a custom neon-eye favicon and browser title `404`.
+Minimal static full-screen page served by Nginx. The site displays the committed [404.png](404.png), with a custom neon-eye favicon and browser title `404`.
 
-The image fits inside the browser window using CSS `object-fit: contain` without cropping. All page requests, including `/`, return HTTP 404 with the same custom page. The JPEG and favicon are served with HTTP 200.
+The image fits inside the browser window using CSS `object-fit: contain` without cropping. All page requests, including `/`, return HTTP 404 with the same custom page. The PNG and favicon are served with HTTP 200.
 
 ## Local build
 
@@ -19,7 +19,7 @@ Check the response codes:
 curl -I http://localhost:8080/              # 404
 curl -I http://localhost:8080/missing/path  # 404
 curl -I http://localhost:8080/index.html    # 404
-curl -I http://localhost:8080/4041.jpg      # 200
+curl -I http://localhost:8080/404.png      # 200
 curl -I http://localhost:8080/favicon.svg   # 200
 ```
 
@@ -43,4 +43,4 @@ docker compose up -d
 
 The included [compose.yaml](compose.yaml) publishes Nginx on host port 8080. Point your reverse proxy at port 8080, or adapt the port/Traefik labels as needed.
 
-The original 625 × 350 `4041.jpg` is retained. The committed `4041-8k.jpg` is a 7680 × 4301 AI-upscaled version produced once with Real-ESRGAN (two 4× passes and a final resize to 8K width). Docker copies the static asset directly; no model, resampling, or extra build stage is needed.
+The committed `404.png` is bundled directly into the Docker image. No image processing or AI dependencies are needed.
